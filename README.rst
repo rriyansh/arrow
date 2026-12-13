@@ -60,6 +60,20 @@ Features
 - Extensible for your own Arrow-derived types
 - Full support for PEP 484-style type hints
 
+Quickstart & Run Commands
+-------------------------
+
+Use Python 3.8+ (3.12 used for smoke checks). Arrow is a library; this runs a small example, not a server.
+
+.. code-block:: bash
+
+    git clone https://github.com/rriyansh/arrow.git
+    cd arrow
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -e .
+    python -c 'import arrow; print(arrow.get("2024-01-01T12:00:00+00:00").shift(days=1).isoformat())'
+
 Quick Start
 -----------
 
