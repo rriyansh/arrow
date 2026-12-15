@@ -74,6 +74,26 @@ Use Python 3.8+ (3.12 used for smoke checks). Arrow is a library; this runs a sm
     python -m pip install -e .
     python -c 'import arrow; print(arrow.get("2024-01-01T12:00:00+00:00").shift(days=1).isoformat())'
 
+
+Review date and locale changes in this fork
+-------------------------------------------
+
+This is a review fork of `arrow-py/arrow <https://github.com/arrow-py/arrow>`_;
+the badges above refer to upstream. After the editable install above, run the
+focused humanization tests from the repository root:
+
+.. code-block:: bash
+
+    python -m pip install -r requirements/requirements-tests.txt
+    python -m pytest -o addopts= tests/test_arrow.py::TestArrowHumanize tests/test_arrow.py::TestArrowHumanizeTestsWithLocale
+
+The focused run clears the full-suite coverage threshold from ``tox.ini``.
+Before calling a change ready, run the full suite with ``python -m pytest``,
+which restores the repository's coverage settings. For a relative-time bug,
+report the locale, explicit reference datetime and granularity so reviewers
+can replay it without depending on the current clock.
+
+
 Quick Start
 -----------
 
